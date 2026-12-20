@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "consent-register-mcp"
+version = "0.1.0"
+description = "MCP server for the JV Consent Register: record consent events, fetch public counts-only reports, verify receipts against an append-only hash chain."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Two Dollar Shelf" }]
+keywords = ["mcp", "model-context-protocol", "consent", "audit-log", "hash-chain", "ai-agents"]
+dependencies = []
+
+[project.scripts]
+consent-register-mcp = "consent_register_mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/CatfishOteil/consent-register-mcp"
+Repository = "https://github.com/CatfishOteil/consent-register-mcp"
+
+[tool.setuptools]
+py-modules = ["consent_register", "consent_register_mcp"]

@@ -1,0 +1,13 @@
+# Consent Register MCP — hosted endpoint Worker.
+# Deploy (house route, Cloudflare API — see README):
+#   the deploy script in the house build folder PUTs worker.js with
+#   bindings REGISTER_BASE (plain_text) and REGISTER_KEYS_JSON
+#   (plain_text, read from the house keys file at deploy time only —
+#   the key value is NEVER committed to this repo).
+name = "consent-register-mcp"
+main = "worker.js"
+workers_dev = true
+compatibility_date = "2024-11-01"
+# Required: this Worker fetches another workers.dev Worker (the register);
+# without this flag Cloudflare routes the fetch internally and 404s.
+compatibility_flags = ["global_fetch_strictly_public"]
