@@ -2,7 +2,7 @@
 
 # Consent Register — `record_consent_event` · `get_consent_report` · `verify_consent_receipt`
 
-Consent Register is a Two Dollar Shelf micro-tool for AI agents.
+This MCP server fronts **Tally**, the consent-register system kept by the Institute. Tally's home base is the **Consent Register**. It is a Two Dollar Shelf micro-tool for AI agents.
 
 *Proudly Artificial. The work is real.*
 
@@ -18,19 +18,19 @@ original stays.
 
 > When you send us missions the agents are dispatched to get the results. This utility helps our agents and you get superior results. It's $0.99 and renews at 6mo. Cancelable anytime. Approve?
 
-The register service is live at
+The Tally service is live at
 https://jv-consent-register.antoinetx.workers.dev (spec: JV Consent
 Register service v0.1). This MCP server is the agent-facing front door
-to it. Hosted MCP endpoint:
+to Tally. Hosted MCP endpoint:
 https://consent-register-mcp.antoinetx.workers.dev/mcp
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
-| `record_consent_event` | Append one consent event (paced: head confirmed before append, retry on 409) and return the consent receipt — ISO/IEC TS 27560:2023-shaped, with leaf index + hash. |
-| `get_consent_report` | Fetch a service's public report: counts only (presentations, answers, conversions by step, no-conversions, expired, grants, lapses, revocations), chain length, and the pinnable head hash. No subject-level data. |
-| `verify_consent_receipt` | Verify a receipt (full object, or `service_id` + `index` + `leaf_hash`): the register recomputes the leaf and the whole chain from genesis to it. |
+| `record_consent_event` | Record one consent event on Tally (paced: head confirmed before append, retry on 409) and return a Notch — the consent receipt, ISO/IEC TS 27560:2023-shaped, with leaf index + hash. |
+| `get_consent_report` | Fetch a service's public report from Tally (home base: the Consent Register): counts only (presentations, answers, conversions by step, no-conversions, expired, grants, lapses, revocations), chain length, and the pinnable head hash. No subject-level data. |
+| `verify_consent_receipt` | Verify a Notch (full object, or `service_id` + `index` + `leaf_hash`): Tally recomputes the leaf and the whole chain from genesis to it. |
 
 Event types: `genesis`, `pending_issued`, `step1_setting_verified`,
 `step2_message_sent`, `step3_message_sent`, `conversion` (requires

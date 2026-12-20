@@ -1,12 +1,12 @@
 # Glama listing — Consent Register MCP
 
-## Listing description (exact text, 320 characters)
+## Listing description (exact text, 324 characters)
 
 ```
-Record consent events in an append-only, hash-chained register no one can quietly rewrite. Record an event and get a receipt, fetch a service's public counts-only report, and verify any receipt against the chain. Subjects are SHA-256 hashes only — no raw identifiers, no PII. A Two Dollar Shelf micro-tool for AI agents.
+Record consent events on Tally, the append-only, hash-chained register no one can quietly rewrite. Record an event and get a Notch, fetch a service's public counts-only report, and verify any Notch against the chain. Subjects are SHA-256 hashes only — no raw identifiers, no PII. A Two Dollar Shelf micro-tool for AI agents.
 ```
 
-Character count: **320** (limit 400).
+Character count: **324** (limit 400).
 
 ## Remaining UI steps to list on Glama (requires the Glama web UI — not done)
 
@@ -15,7 +15,7 @@ Character count: **320** (limit 400).
    repository URL: https://github.com/CatfishOteil/consent-register-mcp
    Glama reads `glama.json` (maintainers: CatfishOteil) and the README from
    the repo.
-3. When prompted for the server description, paste the exact 320-character
+3. When prompted for the server description, paste the exact 324-character
    text above.
 4. Claim/verify maintainer ownership if Glama asks (it keys off the
    `glama.json` maintainers entry and the GitHub account).

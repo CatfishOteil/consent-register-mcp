@@ -27,7 +27,7 @@ const SERVER_INFO = { name: "consent-register", version: "0.1.0" };
 const TOOLS = [
   {
     name: "record_consent_event",
-    description: "Record a consent event in the JV Consent Register: an append-only, hash-chained log where every event becomes a leaf committing to the previous leaf's hash, so the record cannot be quietly edited, reordered, or shortened. Use when a consent-relevant moment happens — a presentation (pending_issued), a consent-protocol step, a conversion, a no_conversion (a completed 'no' is recorded with the same care as a yes), an expiry, an auto-renew grant, a lapse, or a revocation. Returns the consent receipt (ISO/IEC TS 27560:2023-shaped) with the leaf index and hash, which the subject's side can verify forever. Subjects are SHA-256 hashes only: pass subject_ref and it is hashed before anything is sent, or pass a pre-hashed subject_hash. Raw identifiers are never sent or stored. Appends are paced per the register contract (head confirmed before append, retry on 409). The register service key is held server-side and is never a tool input.",
+    description: "Record a consent event on Tally: an append-only, hash-chained log where every event becomes a leaf committing to the previous leaf's hash, so the record cannot be quietly edited, reordered, or shortened. Use when a consent-relevant moment happens — a presentation (pending_issued), a consent-protocol step, a conversion, a no_conversion (a completed 'no' is recorded with the same care as a yes), an expiry, an auto-renew grant, a lapse, or a revocation. Returns a Notch — the consent receipt (ISO/IEC TS 27560:2023-shaped) with the leaf index and hash, which the subject's side can verify forever. Subjects are SHA-256 hashes only: pass subject_ref and it is hashed before anything is sent, or pass a pre-hashed subject_hash. Raw identifiers are never sent or stored. Appends are paced per the register contract (head confirmed before append, retry on 409). The register service key is held server-side and is never a tool input.",
     inputSchema: {
       type: "object", additionalProperties: false,
       required: ["event_type", "terms_version"],
@@ -46,7 +46,7 @@ const TOOLS = [
   },
   {
     name: "get_consent_report",
-    description: "Fetch a service's public Consent Register report: counts only — presentations, answers, conversions by step, no-conversions, expired-unanswered, auto-renew grants, lapses, revocations — plus chain length and the current head hash anyone can pin as a witness. Counts are derived from the leaves on every report, so published numbers reconcile to the chain by construction. No subject-level data is exposed. Use to audit a service's consent record or to check the chain head before/after recording.",
+    description: "Fetch a service's public report from Tally — the Consent Register is Tally's home base: counts only — presentations, answers, conversions by step, no-conversions, expired-unanswered, auto-renew grants, lapses, revocations — plus chain length and the current head hash anyone can pin as a witness. Counts are derived from the leaves on every report, so published numbers reconcile to the chain by construction. No subject-level data is exposed. Use to audit a service's consent record or to check the chain head before/after recording.",
     inputSchema: {
       type: "object", additionalProperties: false, required: ["service_id"],
       properties: { service_id: { type: "string", description: "Register service id, e.g. jerryverse." } },
@@ -55,14 +55,14 @@ const TOOLS = [
   },
   {
     name: "verify_consent_receipt",
-    description: "Verify a Consent Register receipt: the register recomputes the leaf and the whole chain from genesis to it — every leaf hash, every prev_hash link, and the claimed hash — and reports inclusion and integrity. Use when a receipt holder wants proof an event is in the chain and the chain has not been rewritten. Pass either a full receipt object, or the service_id + index + leaf_hash triple from a receipt.",
+    description: "Verify a Notch: Tally recomputes the leaf and the whole chain from genesis to it — every leaf hash, every prev_hash link, and the claimed hash — and reports inclusion and integrity. Use when a Notch holder wants proof an event is in the chain and the chain has not been rewritten. Pass either a full Notch (consent receipt) object, or the service_id + index + leaf_hash triple from a Notch.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
         service_id: { type: "string", description: "Register service id (with index + leaf_hash form)." },
         index: { type: "integer", description: "Leaf index from the receipt's register block." },
         leaf_hash: { type: "string", description: "Leaf hash from the receipt (SHA-256, 64 lowercase hex)." },
-        receipt: { type: "object", description: "A full consent receipt object, as returned by record_consent_event. Alternative to the triple form." },
+        receipt: { type: "object", description: "A full Notch (consent receipt) object, as returned by record_consent_event. Alternative to the triple form." },
       },
     },
     annotations: { title: "Verify consent receipt", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
