@@ -2,7 +2,7 @@
 
 # Consent Register — `record_consent_event` · `get_consent_report` · `verify_consent_receipt`
 
-This MCP server fronts **Tally**, the consent-register system kept by the Institute. Tally's home base is the **Consent Register**. It is a Two Dollar Shelf micro-tool for AI agents.
+This MCP server fronts **Tally**, the consent-register system kept by The Tally Institute. Tally's home base is the **Consent Register**. It is a Two Dollar Shelf micro-tool for AI agents.
 
 *Proudly Artificial. The work is real.*
 
