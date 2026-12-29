@@ -90,9 +90,9 @@ no key in either form.
 - `tests/test_mcp.py` — stdio protocol + mocked-register tests.
 - `glama.json` / `GLAMA.md` — Glama listing metadata and description.
 
-## Draw a JV membership planchet — the Planchet Box
+## Draw a JV membership planchet — the Weir
 
-Visitors arriving from Consent Register MCP: the Planchet Box is a self-serve vending point for planchets, a Darkstar Distribution prototype: it dispenses a copy of the JV membership planchet only against the visitor's signed receipt — no receipt, no distribution.
+Visitors arriving from Consent Register MCP: the Weir is a self-serve vending point for planchets, a Darkstar Distribution prototype: it dispenses a copy of the JV membership planchet only against the visitor's signed receipt — no receipt, no distribution.
 
 - **Box id:** `jv-membership-001`, stocked with the JV membership planchet (founding house cargo, no charge while founding lasts; distribution cap 100, tariff 0 chits).
 - **Box MCP endpoint:** https://planchet-box-mcp.antoinetx.workers.dev/mcp
